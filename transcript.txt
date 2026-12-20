@@ -1,0 +1,50 @@
+in the old chat, i have approved with your result: 
+Stage 2 is done: the script for Don't Wake The Snowmen ⛄ is written and passes every check.
+
+In this world, every house has a snowman. And every snowman is asleep.
+You see, nobody shouts near them. Nobody slams doors. Nobody sings in the yard.
+Kids tiptoe past them to school. Moms whisper over the fence.
+And there's only one rule. Don't wake the snowmen.
+Nobody knows what happens if you do, because nobody has ever tried.
+But here's the weird part. Every snowman faces a house and wears a red scarf. And no snowman ever melts, not even in July.
+My name doesn't matter. My teeth matter.
+I am always cold. I wear three coats in summer, and when I'm cold, my teeth chatter. Click, click, click. Loud as a woodpecker.
+That is the worst thing you can be in this town, because chattering teeth might wake a snowman.
+So everyone hushes me. "Shh!" say the kids. "Shh!" say the teachers. Even the dogs shh me.
+Bo is the bravest kid in school, and he guards the snowmen with a whistle. He calls me Rattle. Now everyone calls me Rattle.
+Only Grandpa never hushed me. He always says one thing. "Cold things look after cold things."
+I never understood it. I just wore his old scarf, which is red and itchy.
+Then came the coldest night in 100 years. The lamps froze and the stoves went dark. At midnight, every snowman opened its eyes.
+Bo blew his whistle. The snowmen kept walking.
+Ned lit a bonfire to melt them. They walked around it.
+Ivy threw 100 snowballs. They caught every single one.
+Crunch, crunch, crunch. Slow and heavy, straight down the road toward my house.
+I stood on my porch, shaking. Click, click, click. The snowmen stopped and tilted their heads, and they leaned closer.
+That's when I understood. They weren't coming to hurt anyone. They were coming for the cold.
+They never woke because of noise. They woke because someone was freezing, and on the coldest night, everyone was.
+So I ran down the street, chattering as loud as I could. The snowmen followed me, house to house.
+Each one took off its red scarf and wrapped it around a shivering kid. Up the steps. Up, up, up.
+Then everything went quiet. The whole street stood in the dark, wearing scarves, staring.
+Bo walked over and put his whistle in my pocket. "Thanks," he whispered.
+By morning, every snowman was asleep again, and every scarf was back.
+Now we leave the porch lights on for them. Now kids sing in the yard.
+I wear two coats. Okay, three.
+Nobody hushes my teeth anymore.
+
+Checker results (draft against the sample range):
+
+| Measure | Draft | Samples |
+|---|---|---|
+| Words | 427 | 370–435 |
+| Sentences | 68 | 49–68 |
+| Median sentence | 5 | 5–7 |
+| Longest sentence | 18 | 16–25 |
+| Sentences of 4 words or fewer | 40 % | 22–41 % |
+| Starting "And" | 4 % | 4–13 % |
+| Quoted lines | 4 | 0–9 |
+| Last line | 5 words | 4–14 |
+| Copied five-word runs | 0 | 0 |
+
+Length: the script runs about 2 min 16 s at 188 words per minute.
+Turn: it lands at 48 %, a little later than the 34–43 % guide, though the checker still marks it ok.
+What's new: the law is that sleeping snowmen guard every house. The narrator's worst trait, chattering teeth, is the very thing that saves the town. The twist is that the snowmen wake for anyone who is freezing, not for noise. The last line turns the early "hushing" back on itself.
