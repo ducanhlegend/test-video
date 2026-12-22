@@ -4,6 +4,10 @@ Phần này **không có trong gói v3**. Nó là thứ đáng giá nhất của
 
 > Nguyên tắc: công cụ ở đây **đo**, không **sáng tác**. Đừng để `qa_score.py` quyết định nội dung; nó chỉ nói video của bạn cách video chuẩn bao xa.
 
+> ⛔ Bộ đo này cần cài Python + numpy/opencv (~300 MB) và Whisper (~800 MB nếu dùng `align.py`).
+> Nếu người dùng **không cho cài** (mặc định — xem `docs/KHONG-CAI-DAT.md`): **đừng cài**, hãy dùng tài liệu này
+> làm **đặc tả ngưỡng** (188 wpm, pause 0.36 s, trọng số 8 hạng mục, 85/100) và đo tay theo checklist.
+
 ## 1. Cài đặt
 
 ```bash

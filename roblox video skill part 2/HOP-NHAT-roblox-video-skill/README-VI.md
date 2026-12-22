@@ -8,6 +8,25 @@
 
 ---
 
+## 0. LUẬT 0 — KHÔNG CÀI ĐẶT GÌ LÊN MÁY (đọc trước tất cả)
+
+Ổ C: và D: của người dùng **gần đầy**. Vì vậy, với mọi AI (chat thường, hay AI nối Roblox Studio qua MCP):
+
+| ❌ KHÔNG được | ✅ Được (không cần hỏi) |
+|---|---|
+| Cài **Node.js / Python / ffmpeg / Git / Rojo**, dùng `winget`/`choco`/`scoop` | Đọc tệp, đọc scene Studio, `node -v` chỉ để **kiểm tra** |
+| `npm install`, `npx …` (npx cũng tải gói về máy), `pip install` | Tính toán, đếm từ, viết kịch bản / shot list / bảng |
+| Tải model AI (Whisper 500 MB–1 GB), Chromium của Remotion (~200 MB) | Viết tệp văn bản vào **thư mục dự án** khi được phép |
+| Cài plugin Studio, tải installer, `git clone` kho lạ, tạo `node_modules` | Đề xuất phương án **không cần cài** |
+
+Chi phí thật nếu phá luật: `node_modules` **600 MB–1 GB** + Python/opencv **~300 MB** + Whisper **~800 MB** ≈ **1.5–2.5 GB**.
+
+**7/10 việc không cần cài gì cả** — truyện, kịch bản, đếm từ, shot list, bảng sáng, dựng cảnh trong Studio, chấm QA bằng checklist. Bảng "việc → cần cài không → cách làm không cài → mất gì", ba câu dán cho AI, và quy tắc cài có kiểm soát: **[`docs/KHONG-CAI-DAT.md`](docs/KHONG-CAI-DAT.md)**.
+
+Nếu AI đòi cài, bắt nó trả lời trước: *"(1) việc này cho ra gì, (2) có bắt buộc cài không, (3) không cài thì làm cách nào và mất gì, (4) nếu cài thì tốn bao nhiêu MB, ghi vào đâu, gỡ thế nào"* — rồi chờ bạn trả lời.
+
+---
+
 ## 1. Gói này làm được gì
 
 Một bộ luật + công cụ để làm **video dọc kể chuyện bằng Roblox** (blocky 3D, thường horror/thriller, kết ấm) — gồm 4 tầng:
@@ -76,15 +95,18 @@ measurement/                 ← NHẬP TỪ GÓI CŨ (1.rar) — bộ đo bằn
   example/                   ← một dự án mẫu đầy đủ của gói cũ (cast.json, script.txt, story.json)
 
 docs/
+  KHONG-CAI-DAT.md           ← LUẬT 0: không cài/tải/ghi gì lên máy; 3 câu dán cho AI; phương án không cài
   STUDIO-MCP-BRIDGE.md       ← dùng gói này với Roblox Studio qua MCP / với AI độc lập
-  CAI-DAT-VA-CHAY.md         ← cài đặt môi trường, lệnh chạy, lỗi thường gặp (tiếng Việt)
+  CAI-DAT-VA-CHAY.md         ← cài đặt môi trường, lệnh chạy, lỗi thường gặp (chỉ đọc khi bạn muốn cài)
 
 sounds/INDEX.md              ← danh mục 28 tiếng (18 dấu câu + 10 CC0) kèm SHA-256; file gốc nằm trong 1.rar
 ```
 
 ---
 
-## 4. Mười một luật phải thuộc (rút từ v3 + gói cũ)
+## 4. Mười hai luật phải thuộc (rút từ v3 + gói cũ)
+
+0. **Không cài gì lên máy người dùng** (xem §0). Máy gần đầy là lý do đủ; không cần lý do thứ hai.
 
 1. **Đo trước, làm sau.** Không có số đo của clip tham chiếu thì mọi "đẹp/xấu" chỉ là cảm tính.
 2. **Chọn MỘT kênh tham chiếu cho mỗi video** rồi bám đúng hồ sơ của kênh đó (Noobified 75–90 cảnh/1.8–2.1 s; R6Rants 85–135/1.1–1.6 s; SensBlox 25–35/3.5–4.7 s). Trộn hai kênh = video lai, không giống ai.

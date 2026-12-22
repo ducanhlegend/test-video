@@ -95,6 +95,13 @@ Ngày: 2026-12-22 · Phạm vi: chỉ trong `roblox video skill part 2/` · Khô
 
 ---
 
+## 5bis. Tài liệu **mới** của bản hợp nhất (yêu cầu bổ sung 2026-12-22)
+
+| Tệp | Vì sao có |
+|---|---|
+| `docs/KHONG-CAI-DAT.md` | Người dùng: ổ C:/D: gần đầy, **không được để AI cài Node/Python/ffmpeg/npm/pip/model… lên máy**. Tệp này là "luật 0": danh sách cấm, chi phí đĩa thật (1.5–2.5 GB nếu làm đủ bộ), bảng **việc → có cần cài không → cách làm không cài → mất gì** (7/10 việc không cần cài), 3 câu dán cho AI (bản ngắn, bản cho AI nối Studio MCP, bản khi AI vẫn đòi cài), quy tắc cài có kiểm soát (ổ ngoài, `--prefix`, cache ra ngoài, dọn `out/`) |
+| Luật 0 được nhắc ở **4 cửa** | `README-VI.md` §0 (đầu tệp), `SKILL.md` (phần bổ sung, nói rõ "đứng trên mọi hướng dẫn khác"), `docs/STUDIO-MCP-BRIDGE.md` (mục 0 của phần an toàn + trong khối prompt dán cho AI nối Studio), `docs/CAI-DAT-VA-CHAY.md` (cảnh báo đầu tệp) và `measurement/README.md` |
+
 ## 6. Đã giữ nguyên vẹn gì
 
 - `SKILL.md`, `MASTER_PROMPT.md`, toàn bộ `references/`, `code/`, `library/`: **chép nguyên byte** từ v3. Chỉ **thêm một mục ngắn ở cuối `SKILL.md`** (ghi rõ "Bổ sung của bản hợp nhất") để AI biết có `measurement/` và `docs/` — phần văn bản gốc phía trên không sửa một chữ.
@@ -120,13 +127,13 @@ Ngày: 2026-12-22 · Phạm vi: chỉ trong `roblox video skill part 2/` · Khô
 ```
 1.rar :   13 tệp / 13 MB   (1 .skill 2.29 MB + 10 WAV + credits.json + README.txt)
 2.rar :  128 tệp / 4.2 MB  (125 tệp kit + zip trùng + README.md + MASTER_PROMPT.md)
-Hợp nhất: 166 tệp / 2.9 MB  ← nhỏ hơn tổng vì bỏ zip trùng, .skill trùng, engine cũ, WAV
+Hợp nhất: 167 tệp / 3.0 MB  ← nhỏ hơn tổng vì bỏ zip trùng, .skill trùng, engine cũ, WAV
 ```
 
 Lệnh tự kiểm (chạy trong `roblox video skill part 2/HOP-NHAT-roblox-video-skill/`):
 
 ```bash
-find . -type f | wc -l                       # 166
+find . -type f | wc -l                       # 167
 du -sh .                                     # ~3.0M
 python3 measurement/tools/script_check.py measurement/example/script.txt   # thử bộ đo (cần numpy…)
 ```

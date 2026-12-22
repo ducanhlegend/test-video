@@ -28,8 +28,9 @@ Nhãn độ tin cậy dùng như `references/00_NGUON-VA-DO-TIN-CAY.md`: `[ĐO-T
 
 ## 1. An toàn trước, tốc độ sau
 
-Trước khi để AI nối Studio làm bất cứ điều gì, chốt 5 điều:
+Trước khi để AI nối Studio làm bất cứ điều gì, chốt 6 điều:
 
+0. **KHÔNG CÀI ĐẶT GÌ.** MCP thường cho AI chạy lệnh hệ thống — đó là cửa để nó "tiện tay" cài Node/Python/ffmpeg, `npm install`, `npx`, tải model, cài plugin Studio, `git clone`. **Tất cả đều bị cấm** (ổ C:, D: của bạn gần đầy). Nếu công cụ AI định dùng cần cài ⇒ coi như *không có* công cụ đó, và nó phải nói ra mình đang thiếu gì. Chi tiết + câu dán cho AI: [`KHONG-CAI-DAT.md`](KHONG-CAI-DAT.md).
 1. **Chỉ đọc trước.** Cho phép: liệt kê place, liệt kê instance, đọc thuộc tính `Lighting`, đọc kích thước part. Đây là các tool "read".
 2. **Viết / chạy Luau / upload / đổi quyền: phải hỏi từng lần.** Không "always allow".
 3. **Không xoá gì** trừ khi bạn chỉ đích danh.
@@ -221,6 +222,11 @@ Việc của bạn:
 Quy tắc an toàn: chỉ đọc là mặc định. Mọi thao tác ghi / chạy Luau / upload / đổi quyền
 phải hỏi tôi từng lần. Không xoá gì. Không publish. Không tự tạo Place mới.
 Không báo "đã xong" khi chưa có ảnh chụp làm bằng chứng.
+
+KHÔNG CÀI ĐẶT (luật cứng): không npm / pip / npx / winget / choco / scoop, không tải ffmpeg, Node, Python,
+model AI, Chromium, plugin Studio, installer; không tạo node_modules; không git clone. Ổ C: và D: của tôi
+gần đầy. Nếu bạn cần một công cụ phải cài → dừng lại, nói rõ bạn đang thiếu gì, và đề xuất cách làm không cài
+(hoặc cách chạy trên máy khác). Chi tiết: docs/KHONG-CAI-DAT.md
 ```
 
 ---

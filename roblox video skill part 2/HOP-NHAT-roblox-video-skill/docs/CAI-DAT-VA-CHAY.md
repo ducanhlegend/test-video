@@ -1,5 +1,11 @@
 # CÀI ĐẶT VÀ CHẠY (tiếng Việt)
 
+> ⛔ **Tệp này là tệp DUY NHẤT trong gói nói về cài đặt — và mặc định là KHÔNG cài.**
+> Ổ C:, D: của bạn gần đầy: cài đủ bộ (Node + `node_modules` + Python/opencv + Whisper) tốn **1.5–2.5 GB**.
+> Trước khi làm theo bất cứ dòng nào dưới đây, đọc [`KHONG-CAI-DAT.md`](KHONG-CAI-DAT.md): ở đó có bảng
+> "việc gì làm được mà không cần cài" (kịch bản, đếm từ, shot list, dựng cảnh Studio, chấm QA tay ≈ 70 % giá trị gói này).
+> Không có Node/Python/ffmpeg thì gói vẫn dùng tốt — chỉ là không *render* và không *đo tự động*.
+
 Hai thứ khác nhau, đừng lẫn:
 
 - **`code/`** — máy render video (Node + Remotion + Three.js). Nặng, cần cài.

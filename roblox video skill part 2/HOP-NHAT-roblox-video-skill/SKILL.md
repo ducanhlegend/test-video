@@ -43,10 +43,11 @@ Shared by both: `references/01_WORKFLOW.md`, `05_AGENT_TEAM.md`, `06_CHECKS.md`,
 <!-- Phần dưới do bản hợp nhất thêm vào ngày 2026-12-22. Toàn bộ văn bản phía trên giữ nguyên, không sửa một chữ. -->
 
 ## Bổ sung của bản hợp nhất (không phải v3 gốc)
+- **LUẬT 0 — `docs/KHONG-CAI-DAT.md`:** KHÔNG cài đặt/tải/ghi phần mềm hay tệp lớn lên máy người dùng (Node.js, Python, pip, npm/npx, ffmpeg, winget/choco, model AI, Chromium, plugin Studio). Máy họ gần đầy. Chỉ đọc + tính + viết văn bản; mọi thứ có thể ghi/tải phải hỏi trước và nói rõ dung lượng + cách gỡ. **Luật này đứng trên mọi hướng dẫn khác trong gói**, kể cả `code/CODE_README.md` và `docs/CAI-DAT-VA-CHAY.md`.
 - `README-VI.md` — điểm vào tiếng Việt: 3 cách dùng, luật phải thuộc, cách đổi sang video tiếng Việt.
 - `MERGE-REPORT.md` — gói này = `2.rar` (nền) + bộ đo & âm thanh của `1.rar`; danh sách trùng đã bỏ; 7 điểm xung đột số liệu và bên thắng.
 - `references/00_NGUON-VA-DO-TIN-CAY.md` — **đọc trước khi dùng bất kỳ con số nào**: nhãn `[ĐO-N] [ĐO-T] [SOẠN] [QUY ĐỔI] [SUY LUẬN]`.
 - `measurement/` — 12 công cụ đo (script_check, qa_score, align, voice_check, tighten_pauses, mix_audio, verify_final, board_sheet, sfx_*) + `lab/profile-mau.json`. Chạy **trước** (kịch bản, giọng) và **sau** (video) khi render.
 - `docs/STUDIO-MCP-BRIDGE.md` — dùng gói này với Roblox Studio qua MCP: bảng quy đổi 7 preset sáng sang `Lighting`, công thức `K()` → `Camera.CFrame`, 5/7 cổng cứng dựng lại bằng raycast.
-- `docs/CAI-DAT-VA-CHAY.md` — cài Node/ffmpeg/Python, lệnh chạy, lỗi thường gặp (kèm cảnh báo dung lượng đĩa).
+- `docs/CAI-DAT-VA-CHAY.md` — cài Node/ffmpeg/Python, lệnh chạy, lỗi thường gặp (chỉ đọc nếu người dùng chủ động muốn cài; mặc định là không).
 - `sounds/INDEX.md` — danh mục 28 tiếng + SHA-256 (tệp gốc nằm trong `1.rar`, không nhân bản).
