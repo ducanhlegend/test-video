@@ -29,7 +29,10 @@ theo phiên bản Studio. Gói này chỉ giữ những gì quyết định vide
 | `templates/shot-card.csv` | Lược đồ shot card + 3 dòng ví dụ | Bước 5 |
 | `CHANGELOG.md` | Lịch sử phiên bản, nguồn gốc từng con số | Khi muốn sửa gói |
 
-Bản nén để chuyển máy: `roblox-story-video.skill` (zip của chính thư mục này).
+Hai bản đóng gói để chuyển đi:
+- `roblox-story-video.skill` — zip của chính thư mục này (dùng khi cần đưa cả gói vào một công cụ).
+- `TAT-CA-TRONG-MOT-TEP.md` — toàn bộ gói trong **một tệp duy nhất** (~200 KB), để dán vào một cuộc trò chuyện
+  mới khi công cụ không đọc được thư mục.
 
 ---
 

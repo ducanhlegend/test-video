@@ -21,6 +21,8 @@ trung vị 0,15 s, dài nhất 0,5 s, tổng lặng 6,9 s).
 - `references/08-boi-canh-tai-nguyen.md` — địa điểm, vật liệu theo vùng, nhân vật, mô hình AI, vệ sinh tài nguyên.
 - `references/09-ban-giao.md` — giao thức bàn giao, cấu trúc thư mục, 3 câu hỏi bắt buộc.
 - `templates/du-an-digest.md`, `templates/shot-card.csv`.
+- `TAT-CA-TRONG-MOT-TEP.md` — bản gộp toàn bộ gói vào một tệp, để dán vào chat khi không đọc được thư mục.
+- `roblox-story-video.skill` — zip của gói.
 
 ### Đã **bỏ** khỏi gói (và vì sao)
 Toàn bộ phần **vận hành Roblox Studio**, vì nó thuộc về môi trường chứ không thuộc về tác phẩm, và nó thay đổi
