@@ -1,0 +1,4 @@
+# Version 6 — free kit (video 4: Roblox "In this town…" + everything from videos 1–3)
+- `MASTER_PROMPT.md` — paste it into a new Claude chat. It welcomes you, asks the STYLE first (Roblox or Ricks Clips style), then your language, installs the skill with you, and guides you step by step: story → plan → voice → the first 10 seconds → version 1 → version 6.
+- `animated-shorts-kit.zip` — the skill (version 3). Upload it to Claude as a skill (don't unzip), or unzip it into `~/.claude/skills/` for Claude Code.
+  Inside: the Roblox side (400 m town, houses, a full house you can go inside, 2 shops, lamps, the ice-cream truck, 10 characters × 12 expressions, day and night light, the voice trick, lip sync, our final film as an example) + the Ricks Clips side (20 characters, grocery store, 1930s downtown, Lite/Full premium light).
