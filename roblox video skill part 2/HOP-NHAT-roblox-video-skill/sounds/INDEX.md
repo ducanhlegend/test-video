@@ -1,7 +1,17 @@
 # DANH MỤC ÂM THANH (manifest) —— file KHÔNG chép vào gói, để tránh trùng 12 MB
 
-> Hai bộ âm thanh dưới đây nằm sẵn trong `1.rar` ở thư mục cha. Gói hợp nhất chỉ giữ **danh mục + SHA-256** để kiểm tra,
-> không nhân bản file (đúng yêu cầu "bỏ bớt cái giống hệt nhau").
+> Hai bộ âm thanh dưới đây nằm trong `1.rar` ở thư mục cha. Gói hợp nhất giữ **danh mục + SHA-256 + giấy tờ nguồn**,
+> không nhân bản 12 MB file (đúng yêu cầu "bỏ bớt cái giống hệt nhau"). **Giấy tờ thì đã có ở đây** — nên nếu sau này
+> bạn xoá `1.rar`, phần pháp lý/nguồn gốc vẫn còn.
+
+## Giấy tờ nguồn (đã cứu khỏi `1.rar`, không phải mở RAR nữa)
+
+| Tệp | Nội dung |
+|---|---|
+| `credits-10-tieng-CC0.json` | từng tiếng CC0: tên gốc, tác giả, giấy phép, trang nguồn (freesound), cách kiểm bằng phép đo |
+| `credits-18-tieng-dau-cau.json` | giấy tờ 18 tiếng "dấu câu" (pop, whoosh, riser…) |
+| `usage-18-tieng-dau-cau.md` | hướng dẫn của tác giả: tiếng nào dùng vào đâu |
+| `wanted-18-tieng-dau-cau.json` | danh sách truy vấn để tải lại / thay thế từng tiếng |
 
 ## Cách lấy ra khi cần
 ```bash

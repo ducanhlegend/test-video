@@ -127,13 +127,13 @@ Ngày: 2026-12-22 · Phạm vi: chỉ trong `roblox video skill part 2/` · Khô
 ```
 1.rar :   13 tệp / 13 MB   (1 .skill 2.29 MB + 10 WAV + credits.json + README.txt)
 2.rar :  128 tệp / 4.2 MB  (125 tệp kit + zip trùng + README.md + MASTER_PROMPT.md)
-Hợp nhất: 167 tệp / 3.0 MB  ← nhỏ hơn tổng vì bỏ zip trùng, .skill trùng, engine cũ, WAV
+Hợp nhất: 174 tệp / 3.1 MB (sau bản 1.1: +master_audio.py, +docs/SUA-LOI, +4 tệp giấy tờ âm thanh)  ← nhỏ hơn tổng vì bỏ zip trùng, .skill trùng, engine cũ, WAV
 ```
 
 Lệnh tự kiểm (chạy trong `roblox video skill part 2/HOP-NHAT-roblox-video-skill/`):
 
 ```bash
-find . -type f | wc -l                       # 167
+find . -type f | wc -l                       # 173
 du -sh .                                     # ~3.0M
 python3 measurement/tools/script_check.py measurement/example/script.txt   # thử bộ đo (cần numpy…)
 ```
@@ -144,6 +144,29 @@ python3 measurement/tools/script_check.py measurement/example/script.txt   # th�
 - Quét SHA-256 toàn gói: **13 nhóm trùng còn lại**, tất cả đều là nhóm ở §4.2 (wiring của 5 dự án video) — không còn tệp nào trùng nội dung ngoài dự kiến.
 
 ---
+
+## 8bis. Đính chính bản 1.1 (2026-12-22)
+
+Một AI nối Studio qua MCP đã dùng gói này và báo 5 lỗi; vòng kiểm chéo của tôi xác nhận 5/5 (một điểm tôi
+từng kết luận sai: **sample peak ≠ true peak** — xem dưới) và tìm thêm 7 điểm. Chi tiết + số đo:
+**`docs/SUA-LOI-2026-12-22.md`**.
+
+| Báo cáo | Kết luận | Đã sửa |
+|---|---|---|
+| Mix −11.2 LUFS, đỉnh +0.2 dBFS | **Đúng** — tái lập chính xác bằng ffmpeg ebur128. Gói không có tầng master nào | `master_audio.py` (mới) + `mix_audio.py` tự master: **−14.00 LUFS / −2.10 dBTP** |
+| Giọng 232 wpm (mốc 188) | **Đúng số**, nhưng giọng **hợp lệ**: 231.7 wpm ÷ 1.25 = 185.4 = đúng mốc 188 trước mẹo giọng | `voice_check.py --style roblox` (235, 204–240) |
+| script_check báo 7 mục | **Đúng**, lỗi thiết kế: ranges cứng cho mẫu 2 phút, không có họ Roblox | `--seconds`, `--family roblox` |
+| Tên "Leo" đã dùng trong mẫu | **Đúng** — và phim mẫu của gói cũng dùng Leo 4 lần | hạ thành WARN + `--allow-names` |
+| `tighten_pauses` nổ cuối, vẫn ghi tệp | **Đúng từng chi tiết** — dòng 47 `max()` rỗng, sau khi ghi tệp ở dòng 45 | guard + exit 0 |
+| Lip sync sinh lại lệch | **Đúng, và giải thích được**: `mouth.ts` ship từ `voice.wav` (không có trong gói), đầu vào còn lại là mp3 đã qua loudnorm; chuẩn hoá theo percentile toàn tệp | ffmpeg dự phòng, `--calib` tái lập giống hệt |
+
+**Chỗ tôi sai ở lượt trước:** tôi nói "mixer không thể cho đỉnh trên 0 dBFS". Đúng với *sample peak* (code chặn
+0.97 = −0.26 dBFS) nhưng **sai với true peak** — đo 4× oversample ra **+0.20 dBTP**. Con số của AI là true peak,
+và nó đúng.
+
+**Phát hiện thêm (chưa ai báo):** audio của phim mẫu do engine render ra **−14.4 LUFS / +2.3 dBTP** — clip 2.3 dB,
+vì `render/Video.tsx` gắn 2 track `<Audio>` ở unity. Không sửa engine (ngoài phạm vi, cần render lại mới kiểm),
+nhưng đã ghi cảnh báo + cung cấp bước master cho file render.
 
 ## 9. Điều bản hợp nhất **chưa** làm được (nói thẳng)
 

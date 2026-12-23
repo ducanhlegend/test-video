@@ -2,7 +2,12 @@
 usage: python tighten_pauses.py <in.wav> <words.json> <out.wav> [--target 0.36]
 For every gap between words it finds the truly silent stretch (by level), and removes part of it from the middle so
 the typical pause matches the target. At least 70 ms of silence is kept on each side of a cut, and cuts are
-cross-faded over 8 ms. Run align.py again on the result."""
+cross-faded over 8 ms. Run align.py again on the result.
+
+If the voice has no gap of 0.15 s or more (a fast Roblox read often has none), there is nothing to tighten:
+the file is written unchanged and the script exits 0 with a message. Older versions crashed at the end on
+that path (ValueError: max() arg is an empty sequence) AFTER writing the file, which made callers think
+the step had failed."""
 import sys, json, subprocess, wave
 import numpy as np, imageio_ffmpeg
 
@@ -14,8 +19,21 @@ raw = subprocess.run([imageio_ffmpeg.get_ffmpeg_exe(), "-v", "error", "-i", src,
 a = np.frombuffer(raw, np.int16).astype(np.float32) / 32768
 words = json.load(open(wj, encoding="utf-8"))["words"]
 gaps = [(words[i]["end"], words[i + 1]["t"]) for i in range(len(words) - 1)]
-med = float(np.median([b - c for c, b in gaps if b - c >= 0.15]))
-scale = min(1.0, target / med)
+vals = [b - c for c, b in gaps if b - c >= 0.15]
+
+def write_raw(path):
+    w = wave.open(path, "wb"); w.setnchannels(1); w.setsampwidth(2); w.setframerate(sr)
+    w.writeframes((np.clip(a, -1, 1) * 32767).astype(np.int16).tobytes()); w.close()
+
+if not vals:
+    write_raw(out)
+    print(f"nothing to tighten: {len(gaps)} gaps, none of them 0.15 s or longer (target {target} s).")
+    print(f"wrote {out} unchanged ({len(a) / sr:.1f} s). If the read really is too fast, re-record it slower - "
+          f"cutting pauses cannot fix a read that has none.")
+    sys.exit(0)
+
+med = float(np.median(vals))
+scale = min(1.0, target / med) if med > 0 and np.isfinite(med) else 1.0
 hop = sr // 200   # 5 ms
 n = len(a) // hop; db = 20 * np.log10(np.sqrt((a[:n * hop].reshape(n, hop) ** 2).mean(axis=1)) + 1e-9)
 quiet = db < -50
@@ -44,4 +62,7 @@ pieces.append(a[pos:])
 o = np.concatenate(pieces)
 w = wave.open(out, "wb"); w.setnchannels(1); w.setsampwidth(2); w.setframerate(sr); w.writeframes((np.clip(o, -1, 1) * 32767).astype(np.int16).tobytes()); w.close()
 print(f"typical pause was {med:.2f} s, scaled by {scale:.2f}; {len(cuts)} pauses shortened, {sum(c1 - c0 for c0, c1 in cuts) / sr:.1f} s removed; {len(a) / sr:.1f} s -> {len(o) / sr:.1f} s")
-print(f"loudest sample inside any removed stretch: {max(20 * np.log10(np.abs(a[c0:c1]).max() + 1e-9) for c0, c1 in cuts):.1f} dBFS (speech is about -20)")
+if cuts:
+    print(f"loudest sample inside any removed stretch: {max(20 * np.log10(np.abs(a[c0:c1]).max() + 1e-9) for c0, c1 in cuts):.1f} dBFS (speech is about -20)")
+else:
+    print("no pause was worth cutting (each would have removed less than 30 ms) - the file is unchanged in practice.")

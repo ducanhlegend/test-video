@@ -50,4 +50,5 @@ Shared by both: `references/01_WORKFLOW.md`, `05_AGENT_TEAM.md`, `06_CHECKS.md`,
 - `measurement/` — 12 công cụ đo (script_check, qa_score, align, voice_check, tighten_pauses, mix_audio, verify_final, board_sheet, sfx_*) + `lab/profile-mau.json`. Chạy **trước** (kịch bản, giọng) và **sau** (video) khi render.
 - `docs/STUDIO-MCP-BRIDGE.md` — dùng gói này với Roblox Studio qua MCP: bảng quy đổi 7 preset sáng sang `Lighting`, công thức `K()` → `Camera.CFrame`, 5/7 cổng cứng dựng lại bằng raycast.
 - `docs/CAI-DAT-VA-CHAY.md` — cài Node/ffmpeg/Python, lệnh chạy, lỗi thường gặp (chỉ đọc nếu người dùng chủ động muốn cài; mặc định là không).
-- `sounds/INDEX.md` — danh mục 28 tiếng + SHA-256 (tệp gốc nằm trong `1.rar`, không nhân bản).
+- `sounds/INDEX.md` — danh mục 28 tiếng + SHA-256 + giấy tờ nguồn (credits/usage đã cứu khỏi `1.rar`; tệp WAV không nhân bản).
+- `docs/SUA-LOI-2026-12-22.md` — **bản 1.1**: 12 lỗi đã sửa kèm số đo kiểm chéo. Quan trọng nhất: `measurement/tools/master_audio.py` (mới, Python thuần) + `mix_audio.py` nay tự master **−14 LUFS / −1 dBTP**; `voice_check.py --style roblox` (235 wpm, không phải 188); `script_check.py --seconds/--family roblox`; `tighten_pauses.py` không còn crash.

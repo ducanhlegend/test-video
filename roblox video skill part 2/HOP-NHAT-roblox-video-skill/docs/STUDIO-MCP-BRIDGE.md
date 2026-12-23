@@ -183,10 +183,14 @@ assert(not blocked, "CAMIN: camera bị chắn bởi " .. (blocked and blocked.I
 
 ```
 script.txt → (thu giọng) → narration.wav → align.py → words.json
-            → voice_check.py (đạt?) → tighten_pauses.py → narration cuối
-            → mix_audio.py (giọng + bed −10…−12 dB + hiệu ứng) → audio.wav
-caption: từ words.json, gom 1–3 từ/khung, đậm trắng viền tối, từ khoá vàng
+            → voice_check.py --style roblox (đạt?) → tighten_pauses.py → narration cuối
+            → mix_audio.py (giọng + bed −11 dB + hiệu ứng) → audio.wav  ← TỰ master −14 LUFS / −1 dBTP
+            → render xong: master_audio.py video.mp4 out.wav          ← master CẢ file render nữa
 ```
+
+Vì sao phải master cả file render: engine gắn hai track `<Audio>` ở unity, không limiter. Đo trên cặp tệp
+đang ship của phim 02: **−14.4 LUFS nhưng true peak +2.3 dBTP** — đúng bằng, tức là clip 2.3 dB khi encode.
+`master_audio.py` (không cần cài gì) sửa được việc đó ở bước cuối.
 
 Với **tiếng Việt**, xem `README-VI.md` §5 trước khi đặt mục tiêu số từ.
 

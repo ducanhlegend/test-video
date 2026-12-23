@@ -22,7 +22,8 @@ Mọi con số trong gói này đều rơi vào một trong năm loại dưới 
 | Luật 1 câu **≤ 12 từ**, nói ra **trước 5 s**, "giá phải trả" lộ **trước 10 s** | `R1_STORY.md` | `[ĐO-N]` tương quan hit/flop |
 | Twist phải thấy trong **một hình** | `R1_STORY.md` | `[SOẠN]` |
 | Nhân vật thắng **nhờ yếu điểm**; câu cuối **gọi lại luật** | `R1_STORY.md`, `02_STORY_FORMULA.md` | `[ĐO-N]` (mẫu hit đều vậy) |
-| Kịch bản **370–435 từ** cho ~2 phút @ **188 wpm** | gói cũ `title-script-style.md` | `[ĐO-N]` 10 video, 1 kênh |
+| Kịch bản **370–435 từ** cho ~2 phút @ **188 wpm** | gói cũ `title-script-style.md` | `[ĐO-N]` 10 video, 1 kênh — **188 là mốc của bản thu gốc**, sau mẹo ×1.25 thành **235 wpm** (204–240). Đo trên phim 02: 231.7 wpm thực, 185.4 trước mẹo |
+| 188 wpm (legacy) vs **235 wpm** (roblox) | `measurement/tools/voice_check.py --style` | `[ĐO-T]` tái lập được |
 | Khoảng lặng median **0.36 s** | gói cũ `lab/profile-mau.json`, `voice_check.py` | `[ĐO-T]` video 61.2 s |
 
 ### Hình & máy quay
@@ -49,8 +50,8 @@ Mọi con số trong gói này đều rơi vào một trong năm loại dưới 
 | Con số | Nguồn | Nhãn |
 |---|---|---|
 | Pitch **×1.36**, speed **×1.25**, ~**200 Hz** | `R6_VOICE_SOUND.md` | `[SOẠN]` + `[ĐO-T]` (đã nghe duyệt) |
-| Master **−14 LUFS**; bed thấp hơn giọng **10–15 dB** | `R6`, `05_AGENT_TEAM.md` | `[SOẠN]` |
-| Bed **−7 dB** dưới giọng | gói cũ `mix_audio.py --bed-db 7` | `[ĐO-T]` (video chuẩn) |
+| Master **−14 LUFS**; bed thấp hơn giọng **10–15 dB** | `R6`, `02_STORY_FORMULA.md` | `[SOẠN]` — **nay đã được thực thi** bởi `master_audio.py`/`mix_audio.py` (bản 1.1). Trước đó chỉ là câu trong tài liệu: mixer cho ra −11.2 LUFS / +0.2 dBTP (đo bằng ffmpeg) |
+| Bed **−7 dB** dưới giọng (gói cũ) → **−11 dB** (mặc định từ bản 1.1, theo 10–15 dB của `R2`/`R6`) | gói cũ `mix_audio.py --bed-db 7`; mới: `--bed-db 11` | `[ĐO-T]` video 61.2 s đời cũ; 11 dB là `[SOẠN]` theo luật Roblox |
 | Caption **1–3 từ**, đậm trắng viền tối, ~**70 %** chiều cao khung, từ khoá **vàng** | `02_STORY_FORMULA.md`, `R2`, gói cũ (71 %) | `[ĐO-N]` + `[ĐO-T]` |
 | Timestamp từng từ: Whisper → `timeline.py` → `mouth.py` (miệng khớp âm) | `R6_VOICE_SOUND.md` | `[ĐO-T]` |
 

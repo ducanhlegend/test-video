@@ -67,6 +67,7 @@ Tin tốt: **phần lớn giá trị của gói này không cần cài.** Kịch
 | **Mốc từng từ** (caption khớp tiếng) | **Có** | nghe và đánh dấu mốc **từng câu**; caption theo cụm 1–3 từ, tự canh; hoặc phụ đề tự động của app điện thoại (**cân nhắc: tệp rời khỏi máy**) | caption lệch ~0.1–0.2 s, phải canh tay |
 | Trộn giọng + nhạc + hiệu ứng | Có (numpy) | làm trong app **đã có sẵn** trên Windows (Clipchamp) hoặc CapCut trên điện thoại | không có `mix_audio.py`, nhưng tai người vẫn kiểm được |
 | Chấm QA 100 điểm | Không | dùng bảng trọng số trong `measurement/README.md` §2, chấm bằng mắt theo checklist | không có số tự động, nhưng 30 % điểm vốn là mắt người |
+| **Đo loudness / true peak + master về −14 LUFS** | **Không** | `measurement/tools/master_audio.py` — **chỉ dùng thư viện chuẩn Python**, chạy ngay, không cài gì | không (đã khớp ffmpeg ebur128 tới 0.02 dB) |
 | Render MP4 bằng engine v3 | **Có (bắt buộc)** | ❗ không có thay thế tương đương | xem §5 |
 
 Quy tắc: **nếu AI nói "cần cài X để làm Y", hãy bắt nó trả lời trước: "không cài thì làm Y bằng cách nào, và mất gì?"** 7/10 lần câu trả lời là "làm tay được".
@@ -128,7 +129,9 @@ Sau đó chờ tôi trả lời. Không tự làm trước.
 |---|---|
 | `code/` (engine render) | Giữ làm **tài liệu tham chiếu**: đọc `look.ts` để biết số ánh sáng, `takes.ts` để học cách viết take, `check/` để hiểu cổng kiểm. **Không chạy.** |
 | `measurement/tools/*.py` | Giữ làm **đặc tả phép đo**: đọc docstring là biết phải đạt ngưỡng gì; tự đo tay theo ngưỡng đó |
-| `code/src/engine/tools/timeline.py`, `mouth.py` | Cần Whisper/ffmpeg → bỏ, caption làm tay theo cụm |
+| `code/src/engine/tools/timeline.py` | Cần Whisper (nặng) → bỏ, caption làm tay theo cụm |
+| `code/src/engine/tools/mouth.py` | Cần ffmpeg: **đã sửa** để dùng bản ffmpeg đi kèm `imageio-ffmpeg` (gói pip ~30 MB, không phải cài ffmpeg hệ thống). Không có gì cả thì bỏ lip sync, dựa vào caption |
+| `measurement/tools/master_audio.py` | **Không cần cài gì** — đây là công cụ đo/master duy nhất chạy được trên máy sạch. MP3 cần ffmpeg để giải mã: đổi sang WAV bằng app có sẵn, hoặc dùng `imageio-ffmpeg` |
 | `sounds/` | Chỉ là danh mục — tệp WAV vẫn nằm trong `1.rar`, **không giải nén ra ổ nếu không cần** |
 
 ---

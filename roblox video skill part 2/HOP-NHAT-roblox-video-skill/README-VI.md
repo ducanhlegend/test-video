@@ -65,6 +65,7 @@ MASTER_PROMPT.md             ← prompt dán thẳng vào chat để "thuê" m�
 README-EN-v3.md              ← README gốc của tác giả gói v3 (tiếng Anh)                          [GIỮ NGUYÊN]
 README-VI.md                 ← tệp này
 MERGE-REPORT.md              ← biên bản hợp nhất: so sánh, quyết định, danh sách trùng đã bỏ, kiểm chứng
+docs/SUA-LOI-2026-12-22.md   ← biên bản sửa lỗi 1.1: 12 lỗi, nguyên nhân, cách sửa, số đo kiểm chéo
 
 references/
   00_NGUON-VA-DO-TIN-CAY.md  ← số nào tin được, số nào là suy luận, xung đột nào lấy bên nào
@@ -86,8 +87,10 @@ code/                        ← máy render: Remotion + Three.js, engine v2 (lo
 library/                     ← dữ liệu tra cứu: 10 nhân vật Roblox + 12 biểu cảm, 34 nhân vật Ricks Clips, môi trường
 
 measurement/                 ← NHẬP TỪ GÓI CŨ (1.rar) — bộ đo bằng số, không có trong v3
-  README.md                  ← cách chạy 12 công cụ Python, chúng đo cái gì
-  tools/                     ← script_check, qa_score, align, voice_check, tighten_pauses, mix_audio,
+  README.md                  ← cách chạy 13 công cụ Python, chúng đo cái gì, 3 mức cài đặt
+  selftest.sh                ← chạy cái này trước: cho biết máy bạn dùng được tool nào (không cài gì)
+  tools/                     ← master_audio (MỚI: đo loudness + true peak, master −14 LUFS, không cần cài gì),
+                               script_check, qa_score, align, voice_check, tighten_pauses, mix_audio,
                                verify_final, board_sheet, sfx_fetch/split/adopt, voice_profile
   lab/                       ← profile-mau.json (video chuẩn 61.2 s), samples_ngrams.json, LESSONS cũ, config
   docs/                      ← 10 tài liệu đo của gói cũ (script-rules, title-script-style, story-format,
@@ -116,7 +119,7 @@ sounds/INDEX.md              ← danh mục 28 tiếng (18 dấu câu + 10 CC0) 
 6. **Nhân vật thắng vì yếu điểm của nó**, không vì mạnh lên. Câu cuối gọi lại luật 1 câu.
 7. **Máy quay có lý do.** Mỗi take ghi kèm `why:` — không có lý do thì cắt bỏ.
 8. **Ánh sáng: một mặt trời** chếch trước ~40°, key ấm / fill lạnh; với nhân vật Roblox phải lệch trục camera ~45° và thêm đèn sau, nếu không mặt bị bệt.
-9. **Giọng là vua.** Bed nhạc thấp hơn giọng 10–15 dB, master ~−14 LUFS, caption 1–3 từ in đậm viền tối, từ khoá tô vàng.
+9. **Giọng là vua.** Bed nhạc thấp hơn giọng 10–15 dB; master **−14 LUFS và true peak ≤ −1 dBTP** — nay do `measurement/tools/master_audio.py` (và `mix_audio.py`) thực thi, không chỉ là câu trong tài liệu. Caption 1–3 từ in đậm viền tối, từ khoá tô vàng. **Nhớ master cả file render**, không chỉ file mix.
 10. **Không chép.** Không cốt truyện, câu thoại, nhân vật, khung hình, thiết kế của kênh nào. Chỉ dùng nhịp điệu và bố cục đo được. `script_check.py` so 5-từ-liền để chặn đạo văn.
 11. **QA có ngưỡng.** Điểm đo được 70% + điểm mắt người 30%, mục tiêu ≥ 85/100; dưới ngưỡng thì sửa chứ không xuất bản.
 
@@ -130,6 +133,8 @@ Gói v3 đo trên **tiếng Anh**. Ba chỗ phải đổi, và phải **đo lạ
 - **Caption.** Tiếng Việt có dấu, cùng số ký tự chiếm chỗ rộng hơn; giữ 1–3 từ nhưng hạ cỡ chữ và đo lại độ tràn bằng `qa_score.py` (nó đo cả băng caption).
 - **Câu ngắn.** Luật "một câu ≤ 12 từ" tính theo từ Anh; tiếng Việt nên đổi thành **≤ 16–18 tiếng/câu** để giữ cùng độ dài đọc.
 
+- **Tốc độ đọc.** 188 wpm là mốc của **bản thu gốc**; sau mẹo giọng Roblox (×1.25) mốc là **235 wpm** (204–240). Kiểm bằng `voice_check.py --style roblox` cho giọng đã xử lý, `--style legacy` cho bản thu thô. Đừng lấy 188 chấm giọng đã x1.25 — nó sẽ báo sai mọi giọng đúng.
+
 Phần còn lại (nhịp hit, số cảnh, tỉ lệ máy quay động, bố cục, ánh sáng) **dùng nguyên** — nó là hình ảnh, không phải ngôn ngữ.
 
 ---
@@ -138,7 +143,9 @@ Phần còn lại (nhịp hit, số cảnh, tỉ lệ máy quay động, bố c�
 
 - **Cổng kiểm hình học chưa "nhìn thấy" nhân vật Roblox.** `code/src/engine/ENGINE.md` ghi rõ: các cổng LOGIC/FLOOR/CAMIN/CAMFACE/CROP/OCCL/FGBLOCK đếm lỗi trên hình khối; nhân vật Roblox là "swap" (bộ `chars` vs `chars_full`) nên có lỗi lọt qua cổng. Đừng coi "0 lỗi cổng" = "hình đúng". Luôn xem contact sheet bằng mắt.
 - **Số phiên bản lệch**: `code/package.json` = 3.0.0, `code/src/engine/VERSION` = `v2`. Không phải lỗi — `VERSION` là phiên bản *engine*, `package.json` là phiên bản *kit*.
-- **Công cụ Python cần thư viện ngoài**: `numpy`, `cv2` (opencv), `imageio_ffmpeg`, `faster_whisper` (cho `align.py`). Không có thì `qa_score.py`/`align.py`/`voice_check.py` không chạy. Xem `measurement/README.md`.
+- **Công cụ Python cần thư viện ngoài**: `numpy`, `cv2` (opencv), `imageio_ffmpeg`, `faster_whisper` (cho `align.py`). Không có thì `qa_score.py`/`align.py`/`voice_check.py` không chạy. **Ngoại lệ: `master_audio.py` chỉ dùng thư viện chuẩn** — đo loudness/true peak và master WAV mà không cần cài gì. Xem `measurement/README.md` §4bis (3 mức 0 MB / 300 MB / 1.1 GB).
+- **Đã sửa ở bản 1.1** (chi tiết + số đo: `docs/SUA-LOI-2026-12-22.md`): mix giờ tự master −14 LUFS / −1 dBTP (trước là −11.2 LUFS, true peak +0.2 dBTP); `voice_check` có `--style roblox` (235 wpm) thay vì chỉ 188; `script_check` có `--seconds` + họ `roblox`; `tighten_pauses` không còn crash khi không có pause; `mouth.py` dùng được ffmpeg của `imageio-ffmpeg` và có `--calib` để tái lập.
+- **Audio của phim mẫu 02 đang clip** (đo: −14.4 LUFS nhưng **+2.3 dBTP**, vì engine gắn 2 track ở unity): nếu bạn render lại, hãy master file render bằng `master_audio.py`.
 - **`1.rar` chứa một bản `.skill` trùng byte** với tệp `blocky-3d-story-video.skill` ở thư mục gốc repo (sha256 `9a70b2bf…eb1c`). Bản hợp nhất **không** chép lại lần nữa.
 - **`2.rar` chứa `animated-shorts-kit.zip`** mà 125/125 tệp bên trong giống hệt thư mục đã giải nén ⇒ đã bỏ zip, giữ thư mục.
 - **Không có gì trong gói này là "chạy được ngay trong Studio"**. Không có file `.rbxlx`, không có script Luau. Đó là lựa chọn có chủ ý: xem mục 2-C.

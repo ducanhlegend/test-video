@@ -1,6 +1,7 @@
 """Voice + music bed + sound effects, mixed to one file that stops dead at the end of speech.
 
-usage: python mix_audio.py <narration.wav> <words.json> <out.wav> [--music music.wav] [--sounds sounds.json] [--bed-db 7] [--sfx-dir sfx]
+usage: python mix_audio.py <narration.wav> <words.json> <out.wav> [--music music.wav] [--sounds sounds.json]
+       [--bed-db 11] [--sfx-dir sfx] [--target-lufs -14] [--tp -1.0] [--no-master]
 
 - words.json comes from align.py (it holds the end of speech); sounds.json comes from build-video.ts.
 - Without --music, a plain pad (slow chords of sine partials) is synthesised as a stand-in.
@@ -8,14 +9,28 @@ usage: python mix_audio.py <narration.wav> <words.json> <out.wav> [--music music
   "whoosh" = a filtered-noise sweep. Any other type is a recording: <sfx dir>/<type>.wav (see sfx_fetch.py).
   A sound with "dur" is a background layer (rain, fire): the file is looped for that long, in step with the
   video's clock so it runs on unbroken across cuts. "gain" is in dB (0 = default level for its kind).
-Measured on the reference: bed about 6-8 dB under the voice, no detectable tempo, effectively mono, hard stop."""
-import argparse, json, subprocess, wave
+Measured on the reference: bed with no detectable tempo, effectively mono, hard stop.
+
+Bed level: this used to default to 7 dB under the voice (measured on the old 2-minute blocky reference).
+The Roblox rules in this kit say 10-15 dB under the voice (references/roblox/R6_VOICE_SOUND.md,
+02_STORY_FORMULA.md), so the default is now 11 dB. --bed-db 7 gives the old sound back.
+
+Master: after mixing, the file is normalised to --target-lufs (-14, the kit's rule) with a true-peak
+ceiling of --tp dBTP (-1), using master_audio.py (ITU-R BS.1770-4 + 4x oversampled true peak, standard
+library only). Without this step a mix from this kit lands near -11 LUFS with a true peak above 0 dBFS
+(measured on the 02_roblox_midnight audio: -11.2 LUFS / +0.2 dBTP, i.e. it clips when encoded).
+--no-master keeps the raw sum, with a warning. The master step costs a few seconds of CPU per minute
+of audio and needs no extra packages.
+"""
+import argparse, json, os, subprocess, sys, wave
 import numpy as np, imageio_ffmpeg
 
 SR = 48000
 ap = argparse.ArgumentParser()
 ap.add_argument("narration"); ap.add_argument("words"); ap.add_argument("out")
-ap.add_argument("--music"); ap.add_argument("--sounds"); ap.add_argument("--bed-db", type=float, default=7.0); ap.add_argument("--sfx-dir", default="sfx")
+ap.add_argument("--music"); ap.add_argument("--sounds"); ap.add_argument("--bed-db", type=float, default=11.0); ap.add_argument("--sfx-dir", default="sfx")
+ap.add_argument("--target-lufs", type=float, default=-14.0); ap.add_argument("--tp", type=float, default=-1.0)
+ap.add_argument("--no-master", action="store_true")
 a = ap.parse_args()
 
 def load(path):
@@ -57,7 +72,6 @@ def whoosh():
 
 fx = np.zeros(n, np.float32); count = 0
 if a.sounds:
-    import os
     make = {"hit": hit, "whoosh": whoosh}; files = {}
     def clip(kind):
         if kind not in files:
@@ -81,6 +95,30 @@ fx = np.tanh(fx / 0.45) * 0.45                       # loud effects are squashed
 mix = voice + bed + fx
 over = np.abs(mix) > 0.7                              # untouched below 0.7; only the rare peaks above it are rounded off, so the voice keeps its level
 mix[over] = np.sign(mix[over]) * (0.7 + 0.27 * np.tanh((np.abs(mix[over]) - 0.7) / 0.27))
+
+# ---- master: loudness target + true-peak ceiling (BS.1770-4 / EBU R128) ----
+# The kit's rules ask for "master around -14 LUFS" but nothing implemented it; this is that step.
+# It is the difference between -11.2 LUFS / +0.2 dBTP (raw sum) and a file that survives encoding.
+summary = ""
+if not a.no_master:
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    try:
+        import master_audio as M
+        L0, _, _ = M.integrated([mix.tolist()], SR)
+        tp0 = M.true_peak([mix.tolist()]); tp0_db = 20 * np.log10(tp0) if tp0 > 0 else float("-inf")
+        gain = min(a.target_lufs - L0, a.tp - tp0_db)          # never trade clipping for loudness
+        mix = mix * (10 ** (gain / 20.0))
+        L1, _, _ = M.integrated([mix.tolist()], SR)
+        tp1 = M.true_peak([mix.tolist()]); tp1_db = 20 * np.log10(tp1) if tp1 > 0 else float("-inf")
+        summary = (f"\nmaster: {L0:.2f} LUFS / {tp0_db:+.2f} dBTP -> gain {gain:+.2f} dB -> "
+                   f"{L1:.2f} LUFS / {tp1_db:+.2f} dBTP (target {a.target_lufs:g} LUFS, ceiling {a.tp:g} dBTP)")
+        if abs(L1 - a.target_lufs) > 0.3:
+            summary += "\n  NOTE: the peak ceiling kept it under the loudness target - that is the safe direction."
+    except Exception as e:                                  # never lose the mix because the master step failed
+        summary = f"\nmaster: SKIPPED ({e}); this file is the raw sum"
+else:
+    summary = "\nmaster: skipped on purpose (--no-master); check the file before publishing"
+
 with wave.open(a.out, "wb") as w:
-    w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR); w.writeframes((mix * 32767).astype(np.int16).tobytes())
-print(f"wrote {a.out}: {n / SR:.2f} s, bed {a.bed_db} dB under the voice, {count} sounds, {'music file' if a.music else 'synthesised pad'}")
+    w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR); w.writeframes((np.clip(mix, -1, 1) * 32767).astype(np.int16).tobytes())
+print(f"wrote {a.out}: {n / SR:.2f} s, bed {a.bed_db} dB under the voice, {count} sounds, {'music file' if a.music else 'synthesised pad'}{summary}")
