@@ -1,0 +1,6 @@
+id,cue_word,dur,set,subject,shot,cam_pos,cam_target,fov,roll,move,move_from,move_to,act,face_at,sfx,sub,fix,check
+01a,0,1.6,hallway,actor,WIDE,"0,6.2,-16","0,2.46,0",70,-9,dolly,16.0,13.6,,40,,"Tôi nghe thấy tiếng cửa mở sau lưng.","ẩn vật đánh dấu","nhân vật ~23% khung, không cắt đầu"
+01b,3,1.5,hallway,actor,MED,"-2.4,4.9,-7.6","0,3.64,0",70,7,dolly,7.6,5.93,"gaze:cua@5",40,,"tiếng cửa mở sau lưng","clamp đầu ±70","khung cuối vẫn thấy trọn đầu"
+01c,5,1.4,hallway,actor,MED,"2.2,4.8,6.9","0,3.72,0",70,-6,dolly,7.0,5.6,"face:so@5;hand:nam_cua@5",40,,"…sau lưng.","kiểm tay trái/phải","tay nắm đúng cạnh cửa"
+01d,7,0.8,hallway,door_handle,DETAIL,"1.1,3.3,10.6","0,3.2,9.2",70,12,dolly,1.7,1.56,,40,,,,"hướng mặt trước của cửa","tay nắm ~45% khung"
+01e,8,1.2,hallway,actor,CU,"0,4.85,-4.2","0,4.11,0",70,-5,dolly,4.2,3.86,"face:hoang_mang@8;lip:auto",40,,"Nhưng trong căn nhà này…","độ sáng mặt","mắt ở 40%, chừa 8% trên đầu"
