@@ -1,0 +1,54 @@
+# ============================================================
+# SCRIPT MẪU — 60 giây, trộn C → A (1 lần chuyển ngôi)
+# ------------------------------------------------------------
+# CÁCH DÙNG
+#   - Dòng bắt đầu bằng '#' là ghi chú, tool bỏ qua.
+#   - Mỗi đoạn mở bằng MỘT marker riêng trên dòng: [A] [B] [C]
+#       [A] ngôi 1  — "tôi"
+#       [B] ngôi 3 giới hạn — chỉ biết điều nhân vật biết
+#       [C] ngôi 3 toàn tri — biết hết, kể cả chuyện nhân vật không biết
+#   - MỘT CÂU MỘT DÒNG. Không xuống dòng giữa câu.
+#   - Đếm từ:  python3 ../tools/script_stats.py script.txt --seconds 60
+#   - Quỹ từ 60 s: 150-185 từ (nhịp 2.5-3.1 từ/giây)
+# ------------------------------------------------------------
+# MẪU NÀY: 170 từ → ~63 s @ 2.7 từ/giây  (đích 60 s, lệch +5 %)
+# ============================================================
+
+[C]
+Trong nhà bà Tư, mọi tấm gương đều bị phủ khăn.
+Bà mất tuần trước.
+Mẹ dặn Linh để nguyên đến hết tuần chôn.
+Không ai được gỡ.
+Khăn rằn cũ phủ kín gương lớn nhất.
+Đêm đầu, Linh nghe tiếng kẽo kẹt.
+Đêm thứ hai, khăn rơi xuống sàn.
+Linh nhặt lên, phủ lại ngay.
+
+[A]
+Đêm thứ ba, tôi tự gỡ.
+Tôi đứng trước gương.
+Nhưng căn phòng trong gương sáng như ban ngày.
+Ngoài này đèn đã tắt từ lâu.
+Trên giường bên kia, có người ngồi.
+Bà tôi, đang quấn chiếc khăn rằn.
+Tôi không dám quay lại.
+Người trong gương quay lại trước.
+Tôi nhìn kỹ mặt mình trong gương.
+Người trong gương đang cười.
+Tôi thì không.
+Chiếc khăn trên cổ người đó là của bà.
+Tay tôi trống không.
+Sáng hôm sau, tôi soi gương.
+Trong gương chỉ có phòng trống.
+Tôi phủ khăn lên, và hiểu vì sao bà giữ luật đó.
+Từ hôm đó, mọi gương trong nhà tôi đều phủ khăn.
+
+# ============================================================
+# GHI CHÚ KHI VIẾT BẢN CỦA BẠN
+#   - Câu đầu tiên (câu luật) ≤ 12 từ, nói trước giây 10.
+#   - Câu cuối ≤ 14 từ và PHẢI gọi lại câu luật đó.
+#   - Không câu nào > 25 từ; nếu dài, cắt thành 2.
+#   - Không mở bằng [B].
+#   - Mỗi lần chuyển ngôi cần cầu nối 3 phần: câu chủ thể mới + cắt + tiếng.
+#     (Xem references/02_GIONG-KE.md §4)
+# ============================================================

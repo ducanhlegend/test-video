@@ -1,0 +1,113 @@
+{
+  "huong_dan": "Điền dần theo 8 bước trong references/07_QUY-TRINH.md. Khoá nào chưa biết thì để chuỗi rỗng, đừng bịa. Đây là VÍ DỤ ĐÃ ĐIỀN để bạn thấy hình dạng đúng.",
+
+  "meta": {
+    "title": "Đừng gỡ khăn",
+    "seconds": 60,
+    "target_words_min": 150,
+    "target_words_max": 185,
+    "rate_words_per_sec": 2.7,
+    "ngon_ngu": "vi",
+    "khan_gia": "người xem short hoạt hình kể chuyện, 16-30",
+    "the_loai": "kinh dị nhẹ / truyền miệng",
+    "nguon": "hư cấu"
+  },
+
+  "logline": "Một cô gái phá luật của bà đã mất, gỡ khăn phủ gương, và thấy trong gương một người đang đội chiếc khăn của bà.",
+
+  "rule_sentence": {
+    "cau": "Không ai được gỡ khăn.",
+    "so_tu": 5,
+    "xuat_hien_tai_giay": 8
+  },
+
+  "beats": [
+    { "so": 1, "ten": "hook",        "giay": "0-3",   "lam_gi": "đặt luật của thế giới",        "noi_dung": "Trong nhà bà, mọi tấm gương đều bị phủ khăn." },
+    { "so": 2, "ten": "boi_canh",    "giay": "3-8",   "lam_gi": "ai, ở đâu, vì sao căng",       "noi_dung": "Bà mất tuần trước. Mẹ dặn để nguyên đến hết tuần chôn." },
+    { "so": 3, "ten": "gieo",        "giay": "8-15",  "lam_gi": "cài vật sẽ trả ở nhịp 8",      "noi_dung": "Chiếc khăn rằn cũ phủ tấm gương lớn nhất." },
+    { "so": 4, "ten": "lap_1",       "giay": "15-24", "lam_gi": "tạo mẫu lặp 3",                "noi_dung": "Đêm đầu: tiếng kẽo kẹt." },
+    { "so": 5, "ten": "lap_2",       "giay": "24-33", "lam_gi": "lặp lần hai, nặng hơn",        "noi_dung": "Đêm hai: khăn rơi xuống sàn, tôi phủ lại." },
+    { "so": 6, "ten": "pha_luat",    "giay": "33-40", "lam_gi": "nhân vật phá luật",            "noi_dung": "Đêm ba: tôi tự gỡ khăn." },
+    { "so": 7, "ten": "dang_cang",   "giay": "40-48", "lam_gi": "hậu quả bắt đầu",              "noi_dung": "Trong gương, phòng sáng như ban ngày, có người ngồi trên giường." },
+    { "so": 8, "ten": "twist",       "giay": "48-55", "lam_gi": "twist nhìn thấy trong MỘT hình","noi_dung": "Người trong gương đội khăn của bà và đang cười; tay tôi trống không." },
+    { "so": 9, "ten": "ket",         "giay": "55-60", "lam_gi": "gọi lại luật ở giây 8",        "noi_dung": "Từ hôm đó, mọi gương trong nhà tôi đều phủ khăn." }
+  ],
+
+  "nhan_vat": [
+    {
+      "ten": "Linh",
+      "vai": "người kể (ngôi 1 từ nhịp 4)",
+      "tuoi_gioi": "22, nữ",
+      "ba_chi_tiet": ["tóc ngắn ngang tai", "áo thun trắng", "mắt trái có nốt ruồi nhỏ dưới đuôi"],
+      "trang_phuc": "áo thun trắng + quần ngủ xám, chân đất",
+      "bi_mat": "sợ gương từ nhỏ, không nói với ai",
+      "giong": "kể thì thầm, ngắt ở cuối câu"
+    },
+    {
+      "ten": "Bà Tư",
+      "vai": "người đã mất, xuất hiện gián tiếp",
+      "tuoi_gioi": "60, nữ",
+      "ba_chi_tiet": ["tóc bạc búi thấp", "mắt phải hơi lé", "lưng hơi còng"],
+      "trang_phuc": "áo bà ba nâu, khăn rằn quàng cổ",
+      "bi_mat": "đã từng gỡ khăn một lần, rất lâu trước đây",
+      "giong": "không nói trong video này"
+    }
+  ],
+
+  "twist": {
+    "la_gi": "Người trong gương không phải Linh — đó là người đã đội chiếc khăn và ở lại trong gương.",
+    "nhin_thay_o_canh": 13,
+    "mot_hinh_duy_nhat": "ECU: mặt trong gương đang cười, cổ có khăn rằn, tay ngoài đời trống không.",
+    "bi_lat_o_giay": 52
+  },
+
+  "cai_gia": {
+    "danh_tu_cu_the": "chiếc khăn rằn",
+    "mat_gi": "cái bóng của chính mình trong gương",
+    "ai_tra": "Linh"
+  },
+
+  "cau_ket": {
+    "cau": "Từ hôm đó, mọi gương trong nhà tôi đều phủ khăn.",
+    "so_tu": 12,
+    "goi_lai_luat_o_giay": 8
+  },
+
+  "mode_plan": {
+    "chuan": "C",
+    "chain": ["C", "A"],
+    "so_lan_chuyen": 1,
+    "chuyen": [
+      {
+        "tai_canh": 8,
+        "tu": "C",
+        "sang": "A",
+        "cau_chu_the_moi": "Đêm thứ ba, tôi tự gỡ.",
+        "cat": "cắt cứng từ WS phòng tối sang CU bàn tay trên khăn",
+        "tieng": "whoosh 0.2 s + 0.3 s lặng trước câu"
+      }
+    ],
+    "ly_do_chon": "Mở bằng người kể ngoài để đặt luật khách quan; chuyển sang 'tôi' đúng lúc phá luật — người xem vào trong đầu nhân vật khi căng nhất."
+  },
+
+  "phu_de": {
+    "toi_da_tu_moi_khung": 3,
+    "toi_da_dong": 2,
+    "vi_tri_phan_tram_chieu_cao": 70
+  },
+
+  "sfx": [
+    { "ten": "whoosh", "dung_o": "mỗi lần chuyển ngôi", "muc_db": -15 },
+    { "ten": "keo_ket", "dung_o": "nhịp 4 và nhịp 8 (cùng một file)", "muc_db": -14 },
+    { "ten": "im_lang", "dung_o": "0.5 s trước khung twist", "muc_db": null },
+    { "ten": "tieng_ket", "dung_o": "câu cuối", "muc_db": -18 }
+  ],
+
+  "kiem": {
+    "G1_truyen": "chưa",
+    "G2_giong_ke": "chưa",
+    "G3_thoi_luong": "chưa",
+    "G4_shotlist": "chưa",
+    "G5_tieng": "chưa"
+  }
+}
