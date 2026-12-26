@@ -1,0 +1,11 @@
+export const FPS = 30;
+export const OLD_TOTAL = 348;
+export const WORDS: [string, number, number][] = [["in", 0.0, 0.17], ["this", 0.17, 0.35], ["world", 0.35, 0.77], ["every", 0.77, 1.1], ["house", 1.1, 1.43], ["has", 1.43, 1.6], ["a", 1.6, 1.63], ["snowman", 1.63, 2.11], ["and", 2.11, 2.47], ["every", 2.47, 2.79], ["snowman", 2.79, 3.35], ["is", 3.35, 3.56], ["asleep", 3.56, 4.04], ["you", 4.11, 4.22], ["see", 4.22, 4.52], ["nobody", 4.64, 5.06], ["shouts", 5.06, 5.45], ["near", 5.45, 5.69], ["them", 5.69, 5.86], ["nobody", 5.95, 6.34], ["slams", 6.34, 6.82], ["doors", 6.82, 7.32], ["nobody", 7.4, 7.81], ["sings", 7.81, 8.23], ["in", 8.23, 8.34], ["the", 8.34, 8.42], ["yard", 8.42, 8.89], ["kids", 8.89, 9.24], ["tiptoe", 9.24, 9.67], ["past", 9.67, 10.0], ["them", 10.0, 10.13], ["to", 10.13, 10.19], ["school", 10.19, 10.62]];
+export const CAPS: [number, number][] = [[0, 0], [1, 1], [2, 2], [3, 3], [4, 4], [5, 5], [6, 6], [7, 7], [8, 8], [9, 9], [10, 10], [11, 11], [12, 12], [13, 13], [14, 14], [15, 15], [16, 16], [17, 17], [18, 18], [19, 19], [20, 20], [21, 21], [22, 22], [23, 23], [24, 24], [25, 25], [26, 26], [27, 27], [28, 28], [29, 29], [30, 30], [31, 31], [32, 32]];
+export const SHOT_START: Record<string, number> = {"street": 0, "asleep": 63, "shout": 123, "slam": 178, "sing": 222, "tiptoe": 267};
+export const SHOT_REAL: Record<string, number> = {"street": 0, "asleep": 2.11, "shout": 4.11, "slam": 5.95, "sing": 7.4, "tiptoe": 8.89};
+export const WORDS_REAL = WORDS;
+export const END_REAL = 11.6;
+export const VOICE_END = 11.6;
+export const WARP: [number, number][] = [[0, 0], [11.6, 11.6]];
+export const warp = (t: number) => t;
